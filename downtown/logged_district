@@ -1,0 +1,4 @@
+[2026-05-11 19:56:07] role=manager user=alice action=add report_id=1 monitor_notify=OK(sent SIGUSR1 to PID 822)
+[2026-05-11 19:56:07] role=inspector user=bob action=add report_id=2 monitor_notify=OK(sent SIGUSR1 to PID 822)
+[2026-05-11 19:56:07] role=manager user=alice action=add report_id=3 monitor_notify=OK(sent SIGUSR1 to PID 822)
+[2026-05-11 19:56:09] role=inspector user=bob action=add report_id=4 monitor_notify=FAILED(no .monitor_pid file)

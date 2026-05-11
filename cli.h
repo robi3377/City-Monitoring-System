@@ -2,10 +2,10 @@
 #define CLI_H
 
 typedef struct {
-    char role[32];      /* "inspector" or "manager"   */
-    char user[64];      /* value of --user             */
-    char command[32];   /* e.g. "add", "list", "view"  */
-    char args[4][64];   /* positional args after command (district, id, ...) */
+    char role[32];
+    char user[64];
+    char command[32];
+    char args[8][64];
     int  arg_count;
 } CLIArgs;
 

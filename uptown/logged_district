@@ -1,0 +1,3 @@
+[2026-05-11 19:56:08] role=inspector user=carol action=add report_id=1 monitor_notify=OK(sent SIGUSR1 to PID 822)
+[2026-05-11 19:56:08] role=manager user=alice action=add report_id=2 monitor_notify=OK(sent SIGUSR1 to PID 822)
+[2026-05-11 19:56:08] role=inspector user=carol action=add report_id=3 monitor_notify=OK(sent SIGUSR1 to PID 822)
