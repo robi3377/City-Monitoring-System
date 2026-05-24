@@ -1,29 +1,36 @@
-CC      = gcc
-CFLAGS  = -Wall -Wextra -g
+CC     = gcc
+CFLAGS = -Wall -Wextra -g
 
-# city_manager sources
-CM_SRCS = main.c cli.c district.c utils.c permissions.c \
-          operations.c filter.c logging.c symlinks.c
-CM_OBJS = $(CM_SRCS:.c=.o)
+CM_SRCS  = main.c cli.c district.c utils.c permissions.c \
+           operations.c filter.c logging.c symlinks.c
+CM_OBJS  = $(CM_SRCS:.c=.o)
 
-# monitor_reports sources
-MR_SRCS = monitor_reports.c
-MR_OBJS = $(MR_SRCS:.c=.o)
+MON_SRCS = monitor_reports.c
+MON_OBJS = $(MON_SRCS:.c=.o)
 
-ALL_OBJS = $(CM_OBJS) $(MR_OBJS)
+SCORER_SRCS = scorer.c
+SCORER_OBJS = $(SCORER_SRCS:.c=.o)
 
-.PHONY: all clean
+HUB_SRCS = city_hub.c
+HUB_OBJS = $(HUB_SRCS:.c=.o)
 
-all: city_manager monitor_reports
+all: city_manager monitor_reports scorer city_hub
 
 city_manager: $(CM_OBJS)
 	$(CC) $(CFLAGS) -o $@ $^
 
-monitor_reports: $(MR_OBJS)
+monitor_reports: $(MON_OBJS)
+	$(CC) $(CFLAGS) -o $@ $^
+
+scorer: $(SCORER_OBJS)
+	$(CC) $(CFLAGS) -o $@ $^
+
+city_hub: $(HUB_OBJS)
 	$(CC) $(CFLAGS) -o $@ $^
 
 %.o: %.c
 	$(CC) $(CFLAGS) -c $<
 
 clean:
-	rm -f $(ALL_OBJS) city_manager monitor_reports
+	rm -f $(CM_OBJS) $(MON_OBJS) $(SCORER_OBJS) $(HUB_OBJS) \
+	      city_manager monitor_reports scorer city_hub
